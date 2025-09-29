@@ -1,10 +1,10 @@
 import { Header } from "../components/header";
 import StatsSection from "../components/statsSection";
 import { Features } from "../components/features";
-import { About } from "../components/about";
+import { WhyChooseUs } from "../components/whyChooseUs";
 import { Testimonials } from "../components/testimonials";
 import { Team } from "../components/Team";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 import { useApi } from "../hooks/useApi";
 import { getMultipleSections } from "../services/dataServices";
 import BonusPopup from "../components/modals/BonusPopup";
@@ -47,10 +47,10 @@ const Home = () => {
         data={featuresData}
         featuresVideos={featuresVideos}
       />
-      <About />
+      <WhyChooseUs />
       <Testimonials data={testimonialsData} />
       <Team data={teamsData} />
-      <Contact />
+      <FooterSection />
       <BonusPopup open={open} handleClose={handleClose} />
     </>
   );

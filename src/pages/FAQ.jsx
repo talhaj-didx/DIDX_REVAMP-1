@@ -5,7 +5,7 @@ import { FaQuestionCircle, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import Lottie from 'lottie-react';
 import faqAnimation from '../lottie/faq.json';
 import BreadCrumb from '../components/BreadCrumbs';
-import { Contact } from '../components/contact';
+import { FooterSection } from '../components/footerSection';
 
 const FAQ = () => {
   const sectionRef = useRef(null);
@@ -166,7 +166,7 @@ const FAQ = () => {
         </div>
       </div>
 
-      <Contact />
+      <FooterSection />
     </>
   );
 };

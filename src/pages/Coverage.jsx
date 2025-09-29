@@ -6,7 +6,7 @@ import { FaGlobe } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import AnimatedTable from '../components/animatedTable';
 import HeroSection from '../components/heroSection';
-import { Contact } from '../components/contact';
+import { FooterSection } from '../components/footerSection';
 import JsonData from "../data/data.json";
 import { useApi } from "../hooks/useApi";
 import { coverageSection } from "../services/dataServices";
@@ -212,7 +212,7 @@ const Coverage = () => {
         </div>
       </section>
 
-      <Contact />
+      <FooterSection />
     </div>
   )
 }

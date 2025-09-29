@@ -2,7 +2,7 @@ import React, { useRef, useState, useMemo } from 'react'
 import { gsap } from "gsap"
 import { useGSAP } from "@gsap/react"
 import { FaPhone, FaSearch, FaFilter, FaGlobe } from 'react-icons/fa'
-import { Contact } from '../components/contact'
+import { FooterSection } from '../components/footerSection'
 import BreadCrumb from '../components/BreadCrumbs'
 
 export const metadata = {
@@ -325,7 +325,7 @@ const ToolFreeNumbers = () => {
             </div>
             </section>
             
-            <Contact />
+            <FooterSection />
         </>
     )
 }

@@ -3,7 +3,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { FaMobile, FaGlobe, FaMoneyBillWave, FaUsers, FaChartLine, FaPhone, FaRocket, FaHandshake, FaCog, FaShieldAlt } from 'react-icons/fa';
 import BreadCrumb from '../components/BreadCrumbs';
-import { Contact } from '../components/contact';
+import { FooterSection } from '../components/footerSection';
 
 const Mobile = () => {
   const sectionRef = useRef(null);
@@ -287,7 +287,7 @@ const Mobile = () => {
         </div>
       </div>
 
-      <Contact />
+      <FooterSection />
     </>
   );
 };

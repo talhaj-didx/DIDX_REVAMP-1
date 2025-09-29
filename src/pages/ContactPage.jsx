@@ -12,7 +12,7 @@ import {
 } from 'react-icons/fa'
 import Lottie from 'lottie-react'
 import BreadCrumb from '../components/BreadCrumbs'
-import { Contact } from '../components/contact'
+import { FooterSection } from '../components/footerSection'
 import contactAnimation from '../lottie/Contact Us.json'
 import { useGSAP } from '@gsap/react'
 import { gsap } from "gsap";
@@ -163,7 +163,7 @@ const ContactPage = () => {
         </div>
       </div>
       
-      <Contact />
+      <FooterSection />
     </>
   )
 }

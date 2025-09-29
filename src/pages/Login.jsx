@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { FaUser, FaLock, FaShieldAlt, FaEye, FaEyeSlash } from "react-icons/fa";
 
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 import BreadCrumb from "../components/BreadCrumbs";
 import { useLoginForm } from "../hooks/useLoginForm";
 
@@ -169,7 +169,7 @@ export default function Login() {
           </div>
         </div>
       </div>
-      <Contact />
+      <FooterSection />
     </>
   );
 }

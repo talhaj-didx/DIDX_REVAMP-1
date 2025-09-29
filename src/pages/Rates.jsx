@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BreadCrumb from '../components/BreadCrumbs'
-import { Contact } from '../components/contact';
+import { FooterSection } from '../components/footerSection';
 import { FaDollarSign, FaUsers, FaList, FaFileAlt, FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
 // Register ScrollTrigger plugin
@@ -107,7 +107,7 @@ const Rates = () => {
         </div>
       </div>
 
-      <Contact />
+      <FooterSection />
     </>
   )
 }

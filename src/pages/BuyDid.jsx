@@ -12,7 +12,7 @@ import {
   FaPercent,
   FaCogs,
 } from "react-icons/fa";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 import HeroSection from "../components/heroSection";
 
 export default function BuyDid() {
@@ -144,7 +144,7 @@ export default function BuyDid() {
         </div>
       </div>
 
-      <Contact />
+      <FooterSection />
     </>
   );
 }

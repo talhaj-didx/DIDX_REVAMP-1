@@ -1,6 +1,6 @@
 import React, { useRef } from 'react'
 import HeroSection from '../components/heroSection'
-import { Contact } from '../components/contact'
+import { FooterSection } from '../components/footerSection'
 
 import {
   FaShieldAlt,
@@ -210,7 +210,7 @@ const SellDid = () => {
           </div>
         </div>
       </section>
-      <Contact />
+      <FooterSection />
     </div>
   );
 };

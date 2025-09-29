@@ -4,7 +4,7 @@ import { Link as RouterLink } from "react-router-dom";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FaServer, FaGlobe, FaCog, FaCheckCircle, FaArrowRight, FaExternalLinkAlt } from "react-icons/fa";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 
 
 export const metadata = {
@@ -318,7 +318,7 @@ export default function VoipSwitch() {
         </div>
       </section>
       
-      <Contact />
+      <FooterSection />
     </>
   );
 }

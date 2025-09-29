@@ -1,7 +1,7 @@
 import FeatureBoxes from "./featuresBoxes";
 import JsonData from "../data/data.json";
 
-export const About = () => {
+export const WhyChooseUs = () => {
   const {
     WhyChooseUs: {
       data: {

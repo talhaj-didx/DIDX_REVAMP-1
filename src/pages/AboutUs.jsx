@@ -6,7 +6,7 @@ import {
   FaUsers,
   FaGlobe, FaHandshake
 } from "react-icons/fa";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 
 import HeroSection from "../components/heroSection";
 import InfoSection from "../components/InfoCardSection";
@@ -31,7 +31,7 @@ const aboutUsData = {
   },
   video: {
     title: "Everything You Need to Know About Direct Inward Dialing (DID)",
-    youtubeUrl: "https://www.youtube.com/embed/WGYbrxZutMY",
+    youtubeUrl: "https://www.youtube.com/embed/WGYbrxZutMY", 
     youtubeTitle: "DIDX Intro"
   },
   sections: [
@@ -218,7 +218,7 @@ const AboutUs = () => {
         </div>
       </section>
 
-      <Contact />
+      <FooterSection />
 
       {/* MODAL */}
       {/* {activeModal && (

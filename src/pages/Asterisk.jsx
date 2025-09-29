@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import { FaServer, FaCode, FaCog, FaExternalLinkAlt, FaQuestionCircle } from "react-icons/fa";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 
 
 export const metadata = {
@@ -285,7 +285,7 @@ exten = radio,2,MP3Player(https://www.didx.net/jesus.mp3)`}</pre>
                 </div>
             </section>
 
-            <Contact />
+            <FooterSection />
         </>
     );
 }

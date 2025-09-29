@@ -2,7 +2,7 @@ import React, { useRef, useState, useMemo } from 'react'
 import { gsap } from "gsap"
 import { useGSAP } from "@gsap/react"
 import { FaPhone, FaSearch, FaFilter, FaGlobe } from 'react-icons/fa'
-import { Contact } from '../components/contact'
+import { FooterSection } from '../components/footerSection'
 import BreadCrumb from '../components/BreadCrumbs'
 import { useApi } from '../hooks/useApi'
 import { channelRatesSection } from '../services/dataServices'
@@ -165,7 +165,7 @@ const Channel = () => {
                 </div>
             </section>
             
-            <Contact />
+            <FooterSection />
         </>
     )
 }

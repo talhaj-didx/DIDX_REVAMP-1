@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FaCog, FaServer, FaRoute, FaCheckCircle, FaArrowRight } from "react-icons/fa";
 import BreadCrumb from "../components/BreadCrumbs";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 
 
 /**
@@ -214,7 +214,7 @@ export default function Elastix() {
         </div>
           </section>
       
-      <Contact />
+      <FooterSection />
     </>
   );
 }

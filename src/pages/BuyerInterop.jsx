@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import BreadCrumb from "../components/BreadCrumbs";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 import { FaCog, FaCheckCircle, FaPhone, FaFileAlt, FaUserCheck } from "react-icons/fa";
 
 export default function BuyerInterop() {
@@ -349,7 +349,7 @@ export default function BuyerInterop() {
         </div>
       </div>
 
-      <Contact />
+      <FooterSection />
     </>
   );
 }

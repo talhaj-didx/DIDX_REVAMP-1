@@ -16,7 +16,7 @@ import countries from "../data/countries.json";
 
 import ReferralCodeFromURL from "../components/ReferralCodeFromURL";
 import PhoneInput from "../components/phoneInput";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 import BreadCrumb from "../components/BreadCrumbs";
 import { useSignUpForm } from "../hooks/useSignUpForm";
 
@@ -325,7 +325,7 @@ export default function Signup() {
               </div>
             </div>
           </div>
-          <Contact />
+          <FooterSection />
         </>
     );
 }

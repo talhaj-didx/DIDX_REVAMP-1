@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FaPhoneAlt, FaSearch, FaShieldAlt } from "react-icons/fa";
 import BreadCrumb from "../components/BreadCrumbs";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 
 
 export const metadata = {
@@ -104,7 +104,7 @@ export default function Lookup() {
                 </div>
             </div>
 
-            <Contact />
+            <FooterSection />
         </>
     );
 }

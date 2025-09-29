@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 import { FaCheckCircle, FaEnvelope, FaFilePdf, FaYoutube, FaBook, FaArrowRight, FaCog, FaNetworkWired, FaPhone } from "react-icons/fa";
 import HeroSection from '../components/heroSection'
 
@@ -142,7 +142,7 @@ export default function BuyerSellerInteropPage() {
                     </div>
                 </div>
             </div>
-            <Contact />
+            <FooterSection />
         </>
     );
 

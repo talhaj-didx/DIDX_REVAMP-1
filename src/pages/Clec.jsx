@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FaBuilding, FaChartLine, FaUsers, FaCog, FaGlobe, FaPhone } from "react-icons/fa";
-import { Contact } from "../components/contact";
+import { FooterSection } from "../components/footerSection";
 import BreadCrumb from "../components/BreadCrumbs";
 
 export default function Clec() {
@@ -151,7 +151,7 @@ export default function Clec() {
         </div>
       </div>
 
-      <Contact />
+      <FooterSection />
     </>
   );
 }
