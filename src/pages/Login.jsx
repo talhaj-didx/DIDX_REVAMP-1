@@ -17,9 +17,8 @@ export default function Login() {
     isSubmitting,
     captchaVerified,
     handleInputChange,
-    handleSubmit
+    handleSubmit,
   } = useLoginForm();
-
 
   useGSAP(() => {
     gsap.from(formRef.current, {
@@ -32,7 +31,7 @@ export default function Login() {
 
   return (
     <>
-      <BreadCrumb title={"Login"}/>
+      <BreadCrumb title={"Login"} />
       <div className="login-section">
         <div className="login-container">
           <div className="login-content" ref={formRef}>
@@ -59,10 +58,7 @@ export default function Login() {
                 </p>
               </div>
 
-              <form
-                className="login-form"
-                onSubmit={handleSubmit}
-              >
+              <form className="login-form" onSubmit={handleSubmit}>
                 <div className="login-form__fields">
                   {/* UID Field */}
                   <div className="login-field">
@@ -71,7 +67,7 @@ export default function Login() {
                       <FaUser />
                     </div>
                     <input
-                      className={`login-field__input ${errors.UID ? 'login-field__input--error' : ''}`}
+                      className={`login-field__input ${errors.UID ? "login-field__input--error" : ""}`}
                       type="text"
                       name="UID"
                       value={formData.UID}
@@ -90,7 +86,7 @@ export default function Login() {
                       <FaLock />
                     </div>
                     <input
-                      className={`login-field__input ${errors.Pass ? 'login-field__input--error' : ''}`}
+                      className={`login-field__input ${errors.Pass ? "login-field__input--error" : ""}`}
                       type={showPassword ? "text" : "password"}
                       name="Pass"
                       value={formData.Pass}
@@ -101,7 +97,9 @@ export default function Login() {
                       type="button"
                       className="login-field__toggle"
                       onClick={() => setShowPassword(!showPassword)}
-                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
                     >
                       {showPassword ? <FaEyeSlash /> : <FaEye />}
                     </button>
@@ -113,15 +111,16 @@ export default function Login() {
 
                 {/* Forgot Password */}
                 <div className="login-form__forgot">
-                  <Link to="/reset-password" className="login-form__forgot-link">
+                  <Link
+                    to="/reset-password"
+                    className="login-form__forgot-link"
+                  >
                     Forget Password?
                   </Link>
                 </div>
 
                 {/* Divider */}
-                <div className="login-form__divider">
-                  Security Verification
-                </div>
+                <div className="login-form__divider">Security Verification</div>
 
                 {/* Captcha */}
                 <div className="login-captcha">
@@ -142,10 +141,15 @@ export default function Login() {
                 </div>
 
                 {/* Submit Button */}
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   className="login-form__submit"
-                  disabled={isSubmitting || !formData.UID.trim() || !formData.Pass.trim() || !captchaVerified}
+                  disabled={
+                    isSubmitting ||
+                    !formData.UID.trim() ||
+                    !formData.Pass.trim() ||
+                    !captchaVerified
+                  }
                 >
                   <FaUser className="login-form__submit-icon" />
                   {isSubmitting ? "Signing In..." : "Sign In"}

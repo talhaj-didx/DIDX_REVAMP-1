@@ -5022,7 +5022,7 @@ a.buyer-interop-section__link:hover {
 /* ========== CONTACT PAGE STYLES ========== */
 .contact-page {
   padding: clamp(60px, 2vw, 120px) 0;
-  background: #ffffff;
+  /* background: white; */
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -5218,6 +5218,7 @@ a.buyer-interop-section__link:hover {
   margin-bottom: clamp(60px, 8vw, 80px);
   position: relative;
   overflow: hidden;
+  /* margin-top: clamp(60px, 8vw, 80px); */
 }
 
 .contact-notice::before {
@@ -5346,7 +5347,7 @@ a.buyer-interop-section__link:hover {
 /* ========== LOGIN PAGE STYLES ========== */
 .login-section {
   padding: clamp(60px, 8vw, 120px) 0;
-  background: #E6FAFA ;
+  /* background: #E6FAFA ; */
   min-height: 100vh;
   position: relative;
   overflow: hidden;

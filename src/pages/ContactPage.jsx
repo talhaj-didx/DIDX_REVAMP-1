@@ -19,6 +19,7 @@ import { gsap } from "gsap";
 import { useApi } from "../hooks/useApi";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { contactUsSection } from '../services/dataServices'
+import { useContactForm } from '../hooks/useContactForm'
 
 // Register ScrollTrigger plugin
 if (typeof window !== "undefined") {
@@ -44,6 +45,7 @@ const getIconComponent = (iconName) => {
 const ContactPage = () => {
   const lottieRef = useRef(null)
   const rootRef = useRef();
+  const formRef = useRef();
 
   const { data, isLoading, error} = useApi({
     queryKey:"contact-us",
@@ -51,6 +53,16 @@ const ContactPage = () => {
   });
 
   const {data: contactsData} = data ?? {}
+  
+  // Contact form hook
+  const {
+    formData,
+    errors,
+    isSubmitting,
+    submitStatus,
+    handleInputChange,
+    handleSubmit
+  } = useContactForm();
   
   
       useGSAP(() => {
@@ -65,6 +77,20 @@ const ContactPage = () => {
               start: "top 80%",
             },
           });
+          
+          // Animate the contact form
+          if (formRef.current) {
+            gsap.from(formRef.current, {
+              opacity: 0,
+              x: 30,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: formRef.current,
+                start: "top 80%",
+              },
+            });
+          }
         });
 
   return (
@@ -72,84 +98,145 @@ const ContactPage = () => {
       <BreadCrumb title="Contact Us" />
       <div className="contact-page" ref={rootRef}>
         <div className="contact-container">
-          {/* Header Section with Lottie Animation */}
-          <div className="contact-header">
-            <div className="contact-header__content">
-              <h1 className="contact-title">Contact Us</h1>
-              <p className="contact-description">
+          {/* Modern Contact Section */}
+          <div className="modern-contact-section">
+            {/* Left Section - Contact Information */}
+            <div className="contact-info-section">
+              <div className="contact-info-content">
+                <h1 className="contact-main-title">Contact Us</h1>
+                <p className="contact-main-description">
                 DIDX, Inc. offers a registered and patent-pending service, designed for enhanced security and reliability in telecom solutions.
-              </p>
+                </p>
+                
+                {/* Contact Details with Icons */}
+                <div className="contact-details">
+                  {isLoading ? (
+                    <div className="contact-loading">
+                      <p>Loading contact information...</p>
+                    </div>
+                  ) : error ? (
+                    <div className="contact-error">
+                      <p>Error loading contact information.</p>
+                    </div>
+                  ) : contactsData && contactsData.length > 0 ? (
+                    <>
+                      {/* Regular Contact Items */}
+                      {contactsData
+                        .filter(contact => !['FaLinkedin', 'FaTwitter', 'FaFacebook', 'FaSkype', 'FaWhatsapp'].includes(contact.icon))
+                        .map((contact) => {
+                          const IconComponent = getIconComponent(contact.icon);
+                          
+                          return (
+                            <div key={contact.id} className="contact-detail-item">
+                              <IconComponent className="contact-icon" />
+                              <div className="contact-detail-content">
+                                <span className="contact-detail-title">{contact.title}</span>
+                                <div className="contact-detail-text">
+                                  {contact.content.map((line, index) => (
+                                    <span key={index}>{line}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      
+                      {/* Social Platforms - Horizontal Layout */}
+                      <div className="social-platforms">
+                        {contactsData
+                          .filter(contact => ['FaLinkedin', 'FaTwitter', 'FaFacebook', 'FaSkype', 'FaWhatsapp'].includes(contact.icon))
+                          .map((contact) => {
+                            const IconComponent = getIconComponent(contact.icon);
+                            
+                            return contact.link ? (
+                              <a 
+                                key={contact.id} 
+                                href={contact.link} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="social-platform-link"
+                                title={contact.title}
+                              >
+                                <IconComponent className="social-platform-icon" />
+                              </a>
+                            ) : (
+                              <div key={contact.id} className="social-platform-item">
+                                <IconComponent className="social-platform-icon" />
+                              </div>
+                            );
+                          })}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="contact-detail-item">
+                      <FaEnvelope className="contact-icon" />
+                      <span>info@didx.net</span>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="contact-header__animation">
-              <Lottie
-                lottieRef={lottieRef}
-                animationData={contactAnimation}
-                loop={true}
-                autoplay={true}
-                className="contact-lottie"
-              />
+
+            {/* Right Section - Contact Form Card */}
+            <div className="contact-form-section" ref={formRef}>
+              <div className="contact-form-card">
+                <div className="form-header">
+                  {/* <h2 className="form-title">We'd love to hear from you!</h2> */}
+                  <h2 className="form-title">Let's get in touch</h2>
+                </div>
+                
+                <form className="modern-contact-form" onSubmit={handleSubmit}>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="email" className="form-label">Email</label>
+                      <div className="input-with-icon">
+                        <FaEnvelope className="input-icon" />
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          className={`form-input ${errors.email ? 'error' : ''}`}
+                          placeholder="olivia@untitledui.com"
+                        />
+                      </div>
+                      {errors.email && <span className="error-message">{errors.email}</span>}
+                    </div>
+                  </div>
+                  
+                  <div className="form-group">
+                    <label htmlFor="message" className="form-label">Your Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      className={`form-textarea ${errors.message ? 'error' : ''}`}
+                      placeholder="Type your message here"
+                      rows="4"
+                    />
+                    {errors.message && <span className="error-message">{errors.message}</span>}
+                  </div>
+                  
+                  <button 
+                    type="submit" 
+                    className="send-button"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
+                  </button>
+                  
+                  {submitStatus.message && (
+                    <div className={`submit-status ${submitStatus.type}`}>
+                      {submitStatus.message}
+                    </div>
+                  )}
+                </form>
+              </div>
             </div>
           </div>
 
-          {/* Contact Information Grid */}
-          <div className="contact-grid">
-            {isLoading ? (
-              <div className="contact-loading">
-                <p>Loading contact information...</p>
-              </div>
-            ) : error ? (
-              <div className="contact-error">
-                <p>Error loading contact information. Please try again later.</p>
-              </div>
-            ) : contactsData && contactsData.length > 0 ? (
-              contactsData.map((contact) => {
-                const IconComponent = getIconComponent(contact.icon);
-                
-                // If contact has a link and it's not an address, make the whole card clickable
-                if (contact.link && contact.type !== 'address') {
-                  return (
-                    <a 
-                      key={contact.id} 
-                      href={contact.link} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="contact-card contact-card--clickable"
-                      style={{ color: 'inherit', textDecoration: 'none' }}
-                    >
-                      <div className={`contact-card__icon ${contact.iconClass || ''}`}>
-                        <IconComponent />
-                      </div>
-                      <h3 className="contact-card__title">{contact.title}</h3>
-                      <div className="contact-card__content">
-                        {contact.content.map((line, index) => (
-                          <p key={index}>{line}</p>
-                        ))}
-                      </div>
-                    </a>
-                  );
-                }
-                
-                // For address and other non-clickable cards, render as div
-                return (
-                  <div key={contact.id} className="contact-card">
-                    <div className={`contact-card__icon ${contact.iconClass || ''}`}>
-                      <IconComponent />
-                    </div>
-                    <h3 className="contact-card__title">{contact.title}</h3>
-                    <div className="contact-card__content">
-                      {contact.content.map((line, index) => (
-                        <p key={index}>{line}</p>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              <div className="contact-no-data">
-                <p>No contact information available.</p>
-              </div>
-            )}
-          </div>
 
           {/* Customer Service Notice */}
           <div className="contact-notice">
